@@ -1,63 +1,97 @@
 {
-  "metaTitle": "",
-  "metaDescription": "",
+  "metaTitle": "Glow Commerce — skincare e maquiagem por necessidade, não por prateleira",
+  "metaDescription": "Skincare, maquiagem e rituais de cuidado com ativos declarados, seletor de tom e assinatura de reposição. Frete grátis a partir de R$ 199, 5% off no Pix.",
   "hero": {
     "autoplay": 9000,
     "slides": [
       {
         "startsAt": "",
         "endsAt": "",
-        "img": "/img/uploads/rect89.webp",
-        "alt": "Headset banner",
-        "mobileImg": "/img/uploads/headphone.webp",
-        "href": "/headset",
-        "title": "20% off on first purchase",
-        "subtitle": "At demoStore you can shop the best tech of 2023. Enjoy and get 10% off on your first purchase!",
-        "buttonLink": "/",
-        "buttonText": "See"
+        "img": "/img/uploads/hero-texturas-desk.jpg",
+        "mobileImg": "/img/uploads/hero-texturas-mob.jpg",
+        "alt": "Texturas de gel, creme e óleo facial dispostas sobre fundo bege",
+        "href": "",
+        "title": "Textura, ativo e concentração — tudo na página do produto",
+        "subtitle": "Você não deveria precisar procurar o INCI no verso da embalagem para saber o que está comprando.",
+        "buttonLink": "/s/skincare",
+        "buttonText": "Ver skincare"
       },
       {
         "startsAt": "",
         "endsAt": "",
-        "img": "/img/uploads/rect859.png",
-        "alt": "",
-        "mobileImg": "",
+        "img": "/img/uploads/hero-ritual-desk.jpg",
+        "mobileImg": "/img/uploads/hero-ritual-mob.jpg",
+        "alt": "Mulher sorrindo, com a mão no rosto, sobre fundo claro",
         "href": "",
-        "title": "",
-        "subtitle": "",
-        "buttonLink": "",
-        "buttonText": ""
+        "title": "O ritual é diário. A recompra não precisa ser manual.",
+        "subtitle": "Monte sua rotina, escolha a cadência e receba antes de acabar. Pausa e cancelamento pelo painel.",
+        "buttonLink": "/rituais",
+        "buttonText": "Montar meu ritual"
       }
     ]
   },
   "sections": [
     {
       "type": "product-shelf",
-      "collectionIdAndInfo": null,
-      "sort": "-price_discount,-sales",
-      "title": "",
+      "collectionIdAndInfo": "6a6cef224043b535fb404764:categories:Skincare:/skincare",
+      "sort": "-sales",
+      "title": "Os queridinhos da casa",
       "isHeadless": false,
       "isShuffle": false,
       "limit": 12,
       "page": 1
     },
     {
+      "type": "c:cruzamento-filtros"
+    },
+    {
+      "type": "c:nicho-beleza"
+    },
+    {
       "type": "banners-grid",
       "banners": [
         {
-          "img": "/img/uploads/rect8589.png",
-          "href": ""
+          "img": "/img/uploads/banner-skincare.jpg",
+          "alt": "Texturas de gel e creme em placas de vidro sobre fundo bege, entre folhas verdes",
+          "href": "/s/skincare",
+          "title": "Skincare",
+          "subtitle": "Limpeza, tratamento e proteção"
         },
         {
-          "img": "/img/uploads/passion.webp",
-          "href": ""
+          "img": "/img/uploads/banner-rituais.jpg",
+          "alt": "Gua sha e rolo de jade sobre superfície clara, ao lado de óleo facial",
+          "href": "/rituais",
+          "title": "Rituais",
+          "subtitle": "Kits montados por objetivo"
         },
         {
-          "img": "/img/uploads/rect89.webp",
-          "href": "",
-          "mobileImg": "/img/uploads/headphone.webp"
+          "img": "/img/uploads/banner-assinatura.jpg",
+          "alt": "Mulher com turbante de toalha secando o rosto após a limpeza de pele",
+          "href": "/rituais",
+          "title": "Assine e economize",
+          "subtitle": "Reposição na cadência da sua pele"
         }
       ]
+    },
+    {
+      "type": "product-shelf",
+      "collectionIdAndInfo": "6a6cef254043b535fb404783:categories:Maquiagem:/maquiagem",
+      "sort": "-_id",
+      "title": "Acabou de chegar",
+      "isHeadless": false,
+      "isShuffle": false,
+      "limit": 8,
+      "page": 1
+    },
+    {
+      "type": "product-shelf",
+      "collectionIdAndInfo": "6a6cef224043b535fb404764:categories:Skincare:/skincare",
+      "sort": "-price_discount",
+      "title": "Em oferta esta semana",
+      "isHeadless": false,
+      "isShuffle": false,
+      "limit": 8,
+      "page": 1
     }
   ]
 }

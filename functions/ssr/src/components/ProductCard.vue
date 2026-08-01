@@ -1,61 +1,68 @@
+<!--
+  Card de produto — variante Glow (beleza / cosméticos).
+  Referência de mercado: Sallve.
+
+  O card do starter é "de marketplace": moldura branca, sombra e anel no
+  hover, zoom de 110% na imagem, botão de comprar sobreposto. Aqui nada disso
+  existe. O idioma do nicho é editorial:
+
+    - imagem 3:4 vertical, sem moldura e sem zoom (a foto de produto de
+      beleza já é composta; ampliar estraga o enquadramento);
+    - nome do produto em corpo pequeno e caixa normal, sem competir com a foto;
+    - preço com peso, porque é a única informação que precisa saltar;
+    - botão de comprar abaixo do card e em largura total, aparecendo no hover
+      só no desktop — não flutuando sobre a imagem.
+
+  A troca da segunda imagem no hover foi mantida: em beleza a foto de textura
+  ou de swatch é decisiva, e é barata (só carrega depois do primeiro hover).
+-->
 <template>
   <article
     ref="card"
     :data-sku="product.sku"
-    class="group relative mx-auto h-full max-w-[350px] px-0.5 py-3 hover:z-[1]"
+    class="group relative mx-auto h-full max-w-[350px] py-2"
   >
-    <ALink
-      :href="link"
-      class="flex h-full flex-col overflow-hidden rounded bg-white
-      ring-black/5 group-hover:shadow group-hover:ring-1"
-    >
-      <div class="aspect-square p-2
-        transition-transform md:group-hover:scale-110">
-        <div class="relative size-full overflow-hidden
-          rounded bg-white group-hover:rounded-none">
-          <span v-if="images?.length" class="text-xs text-opacity-70">
-            <AImg
-              :picture="images[0]"
-              :alt="title"
-              class="absolute left-0 top-0 block size-full object-cover"
-            />
-            <AImg
-              v-if="!isMobile && images[1] && wasHoveredOnce"
-              :picture="images[1]"
-              :alt="title"
-              class="absolute left-0 top-0 z-10 block size-full
-              object-cover text-transparent opacity-0 transition-opacity
-              group-hover:opacity-100 motion-safe:duration-300"
-            />
-          </span>
-          <div
-            v-else
-            class="size-full bg-gradient-to-br from-base-50/20 to-base-100"
+    <ALink :href="link" class="flex h-full flex-col">
+      <div class="relative overflow-hidden bg-base-100">
+        <span v-if="images?.length" class="text-xs text-opacity-70">
+          <AImg
+            :picture="images[0]"
+            :alt="title"
+            class="block aspect-[3/4] w-full object-cover"
           />
-        </div>
+          <AImg
+            v-if="!isMobile && images[1] && wasHoveredOnce"
+            :picture="images[1]"
+            :alt="title"
+            class="absolute left-0 top-0 z-10 block aspect-[3/4] w-full
+            object-cover text-transparent opacity-0 transition-opacity
+            group-hover:opacity-100 motion-safe:duration-500"
+          />
+        </span>
+        <div v-else class="aspect-[3/4] w-full bg-base-100" />
+        <span
+          v-if="discountPercentage"
+          class=":uno: absolute left-3 top-3 z-20 rounded-full bg-primary
+          px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide
+          text-on-primary"
+        >
+          -{{ discountPercentage }}%
+        </span>
       </div>
-      <span
-        v-if="discountPercentage"
-        class=":uno: absolute right-2 top-9
-        bg-secondary/70 py-0.5 pl-3 pr-1.5 text-xs text-on-secondary
-        transition-transform [clip-path:polygon(20%_0,100%_0,100%_100%,0_100%)]
-        md:group-hover:translate-x-2 md:group-hover:scale-110"
-      >
-        -<strong>{{ discountPercentage }}</strong>%
-      </span>
-      <div class="relative z-10 flex grow flex-col justify-between p-4">
+
+      <div class="flex grow flex-col justify-between pt-3">
         <component
           :is="headingTag"
-          class="line-clamp-2 no-underline ui-link"
+          class="line-clamp-2 text-sm font-normal leading-snug no-underline"
           :class="[
-            isActive ? 'text-base-700' : 'text-base-500',
-            link ? 'group-hover:text-primary group-hover:underline' : null,
+            isActive ? 'text-base-800' : 'text-base-500',
+            link ? 'group-hover:text-primary' : null,
           ]"
         >
           {{ title }}
         </component>
         <div class="pt-2">
-          <div v-if="isActive">
+          <div v-if="isActive" class="[&_*]:font-medium">
             <Prices :product="product" />
           </div>
           <span v-else class="bg-warning-100 text-warning-700 ui-badge">
@@ -67,17 +74,13 @@
         </div>
         <button
           v-if="isActive && !hasVariations && !isFailedToCart"
-          class=":uno: absolute -top-6 left-0 -z-10 hidden w-full
-          rounded-none opacity-0 transition ui-btn-sm ui-btn-primary
-          group-hover:z-10 group-hover:opacity-100 md:block"
+          class=":uno: mt-3 hidden w-full opacity-0 transition
+          ui-btn-sm ui-btn-secondary group-hover:opacity-100 md:block"
           :style="buyCtaColor
             ? `background: ${buyCtaColor}; border-color: ${buyCtaColor}`
             : null"
           @click.stop.prevent="loadToCart(1)"
         >
-          <span class="mr-1 inline-block text-on-primary opacity-80">
-            &plus;
-          </span>
           {{ $t.i19addToCart }}
         </button>
       </div>

@@ -1,0 +1,23 @@
+<!--
+  Wordmark placeholder da variante "Glow Commerce" — FONTE EDITÁVEL.
+  O que a loja serve é o PNG gerado a partir daqui (`logo-glow.png`): o
+  `Picture` do storefront passa a imagem pelo serviço de imagem do Astro, que
+  rejeita `svg+xml`.
+
+  Para regerar depois de editar:
+    node /tmp/rasterize.mjs <caminho-do-sharp> logo-glow.svg logo-glow.png 600
+
+  O texto está em <text> de propósito: é protótipo de validação de nicho, não
+  identidade final. As famílias de fonte são as instaladas no ambiente que
+  rasteriza (DejaVu), não as do design final. Ao fechar a marca, trocar por SVG
+  com o texto convertido em path.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" width="300" height="72" role="img" aria-label="Glow Commerce">
+  <g transform="translate(26 36)">
+    <circle r="14" fill="none" stroke="#a9506a" stroke-width="2.5" />
+    <circle r="7" fill="#f2b49a" />
+  </g>
+  <text x="52" y="43" font-family="DejaVu Serif, Georgia, serif" font-size="25" font-weight="400" fill="#3a2a2e">Glow</text>
+  <text x="128" y="43" font-family="DejaVu Serif, Georgia, serif" font-size="25" font-weight="700" fill="#a9506a">Commerce</text>
+  <text x="53" y="59" font-family="DejaVu Sans, system-ui, sans-serif" font-size="8" font-weight="400" fill="#6e5a5f" letter-spacing="2.4">RITUAL, NÃO IMPULSO</text>
+</svg>

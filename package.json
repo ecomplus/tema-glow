@@ -1,8 +1,8 @@
 {
-  "name": "@ecomplus/store",
+  "name": "@ecomplus/store-glow-commerce",
   "private": true,
   "type": "module",
-  "description": "E-Com Plus Cloud Commerce starter store",
+  "description": "Loja demo de nicho de beleza/cosméticos (marca Glow Commerce) sobre o starter Cloud Commerce",
   "scripts": {
     "dev": "cloudcommerce",
     "logs": "cloudcommerce logs",

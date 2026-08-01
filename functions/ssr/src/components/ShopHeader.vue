@@ -7,11 +7,21 @@
       isSticky ? 'py-2 shadow backdrop-blur-md md:py-3' : 'py-3 sm:py-4 md:py-5',
     ]"
   >
-    <div class="mx-auto flex w-screen grid-flow-col
-      grid-cols-3 items-center justify-between px-1 sm:pl-2 sm:pr-2.5 md:grid
-      lg:w-[calc(100vw-1rem)] lg:auto-cols-max lg:grid-cols-none lg:px-1
-      xl:max-w-[82rem] 2xl:max-w-[85rem]">
-      <div class="basis-1/4 lg:hidden">
+    <!--
+      Header em DUAS LINHAS com o logo centralizado — arquétipo "clean/chic".
+
+      O starter põe logo, menu e ícones na mesma linha, com o logo à esquerda:
+      é layout de loja de catálogo, otimizado para densidade. Em moda editorial
+      a primeira dobra vende a marca antes do produto, e o logo centralizado
+      com o menu respirando abaixo é o idioma do nicho (Amaro, e praticamente
+      toda vitrine de moda).
+
+      A busca também muda de peso: aqui ela é um ícone discreto, não o centro
+      do header — quem entra em loja de moda navega, não busca SKU.
+    -->
+    <div class="mx-auto grid w-screen grid-cols-3 items-center px-2 sm:px-5
+      lg:w-[calc(100vw-1rem)] xl:max-w-[82rem]">
+      <div class="justify-self-start lg:hidden">
         <button
           class="my-1 px-2"
           popovertarget="headerSidenav"
@@ -24,14 +34,12 @@
           ></i>
         </button>
       </div>
-      <slot name="logo" />
-      <ShopHeaderMenu
-        v-if="!isMobile"
-        v-bind="{ inlineMenuTrees }"
-        class="hidden lg:block"
-      />
-      <div class="flex basis-1/4
-        items-center justify-end gap-3 px-2 text-base-800 lg:gap-4">
+      <div class="hidden lg:block"></div>
+      <div class="justify-self-center">
+        <slot name="logo" />
+      </div>
+      <div class="flex
+        items-center justify-end gap-4 justify-self-end px-2 text-base-800">
         <form action="/s" method="get" class="relative">
           <label for="HeaderSearch" class="sr-only">
             {{ $t.i19searchProducts }}
@@ -97,6 +105,20 @@
         </a>
       </div>
     </div>
+
+    <!-- Segunda linha: menu centralizado, só no desktop. -->
+    <div
+      v-if="!isMobile && inlineMenuTrees.length"
+      class="mt-4 hidden justify-center lg:flex"
+      :class="isSticky ? 'lg:mt-2' : null"
+    >
+      <ShopHeaderMenu
+        v-bind="{ inlineMenuTrees }"
+        class="[&_h3]:text-[0.6875rem] [&_h3]:font-medium [&_h3]:uppercase
+        [&_h3]:tracking-[0.18em] [&_ul]:gap-8"
+      />
+    </div>
+
     <Drawer
       v-if="!isScreenLg"
       v-model="isSidenavOpen"

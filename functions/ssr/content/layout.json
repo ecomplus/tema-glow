@@ -1,40 +1,50 @@
 {
   "metatags": {
-    "ogImage": "",
+    "ogImage": "/img/uploads/hero-texturas-desk.jpg",
     "fbAppId": "",
     "twitterUsername": ""
   },
   "customCode": {
     "css": "",
-    "htmlHead": "",
+    "htmlHead": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..500&family=Inter:wght@400;500;600&display=swap\">",
     "htmlBody": ""
   },
   "header": {
     "pitchBar": [
       {
-        "href": "/promotion",
-        "html": "Aproveite nossos descontos de até 50%!"
+        "href": "",
+        "html": "<b>Frete grátis</b> <d-md>para todo o Brasil</d-md> a partir de {free_shipping_from_value}"
       },
       {
         "href": "",
-        "html": "<b>Frete grátis</b> <d-md>para todo Brasil</d-md> a partir de {free_shipping_from_value}"
+        "html": "<b>5% off no Pix</b> <d-md>ou 3x sem juros no cartão</d-md>"
+      },
+      {
+        "href": "/rituais",
+        "html": "<b>Assine seu ritual</b> <d-md>e receba na cadência da sua pele</d-md>"
       }
     ],
     "inlineMenuCategories": {
-      "featured": [],
-      "random": 7
+      "featured": [
+        "skincare",
+        "maquiagem"
+      ],
+      "random": 0
     },
     "isAlphabeticalSortSubmenu": false
   },
   "footer": {
     "categoriesList": {
       "isActive": true,
-      "title": "",
-      "slugs": []
+      "title": "Categorias",
+      "slugs": [
+        "skincare",
+        "maquiagem"
+      ]
     },
     "pagesList": {
       "isActive": true,
-      "title": "",
+      "title": "Ajuda",
       "links": []
     },
     "stamps": [

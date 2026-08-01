@@ -1,9 +1,25 @@
 ---
 import type { CmsFields, InferCmsOutput } from '@@sf/content';
 import { bannerListCmsField } from '@@sf/composables/use-banner';
-import BannerPictures from '@@sf/components/BannerPictures.astro';
-import Banner from '~/components/Banner.vue';
+import Picture from '@@sf/components/Picture.astro';
 
+/*
+ * Grade de banners de categoria — variante Glow (beleza).
+ *
+ * POR QUE NÃO USA O `Banner.vue` DO STARTER: quando o banner tem `title` ou
+ * `subtitle`, o `Banner.vue` entra em modo `hasHeader` e vira um grid de duas
+ * colunas (imagem | bloco de texto com `p-12 xl:ps-32`). Isso foi desenhado
+ * para banner de LARGURA TOTAL. Dentro de uma coluna de 1/3 desta grade a
+ * coluna de texto sobra com ~150px e quebra uma palavra por linha, enquanto a
+ * imagem encolhe e desalinha — era o defeito visual reportado.
+ *
+ * Aqui o banner vira um card de verdade: imagem em proporção fixa no topo,
+ * legenda abaixo. Sem texto sobre imagem e sem depender da largura da coluna.
+ *
+ * Identidade do nicho (referência de mercado: Sallve): muito branco, sem
+ * moldura, título curto em caixa alta com tracking largo, imagem 4:5 vertical.
+ * A foto precisa respirar — borda e sombra pesam contra isso.
+ */
 export const cmsFields = ({
   banners: {
     required: true,
@@ -16,12 +32,35 @@ const { banners = [] } = Astro.props;
 ---
 
 <section class="ui-section">
-  <ul class="flex flex-wrap gap-4 lg:flex-nowrap">
+  <ul class="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-5">
     {banners.map((banner) => (
-      <li class="lg:flex-1 [&_img]:w-full [&_img]:object-cover">
-        <Banner {...banner}>
-          <BannerPictures {...banner} slot="picture" />
-        </Banner>
+      <li>
+        <a href={banner.href || '#'} class="group block">
+          <div class="overflow-hidden bg-base-100">
+            <Picture
+              src={banner.img}
+              alt={banner.alt || ''}
+              widths={[400, 640, 828]}
+              sizes="(min-width: 640px) 33vw, 100vw"
+              loading="lazy"
+              class="aspect-[4/5] w-full object-cover transition-transform
+              duration-500 group-hover:scale-105"
+            />
+          </div>
+          {(banner.title || banner.subtitle) && (
+            <div class="pt-4">
+              {banner.title && (
+                <h3
+                  class="text-xs font-semibold uppercase tracking-[0.18em]
+                  text-base-900"
+                >{banner.title}</h3>
+              )}
+              {banner.subtitle && (
+                <p class="mt-1.5 text-sm text-base-600">{banner.subtitle}</p>
+              )}
+            </div>
+          )}
+        </a>
       </li>
     ))}
   </ul>

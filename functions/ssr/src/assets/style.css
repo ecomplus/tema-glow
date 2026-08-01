@@ -1,3 +1,34 @@
+/*
+ * Design system da variante Glow (beleza / cosméticos).
+ * Referência de mercado: Sallve.
+ *
+ * Este arquivo é a IDENTIDADE da loja. O starter entrega um `.ui-title` em
+ * `font-black italic` — display pesado e itálico — e é ele que faz qualquer
+ * loja derivada do template parecer com todas as outras, por mais que a cor
+ * mude. Aqui ele é reescrito por completo.
+ *
+ * O idioma do nicho é editorial e silencioso: serifada leve em corpo grande,
+ * caixa alta só em rótulo curto, botão em pílula sem sombra, nada de borda
+ * onde a foto pode aparecer sozinha.
+ *
+ * A fonte (Fraunces + Inter) é BAIXADA em `content/layout.json`, no campo
+ * `customCode.htmlHead` (que funciona), mas as variáveis CSS ficam aqui.
+ *
+ * ATENÇÃO — `customCode.css` do CMS não funciona hoje. Em
+ * `@cloudcommerce/storefront/layouts/Base.astro` a injeção é
+ * `<style>{customCode.css}</style>`, e o Astro trata `<style>` como elemento
+ * especial: o conteúdo vai cru para o bundle, sem interpolar a expressão. O
+ * resultado é a string literal "{customCode.css}" na página. Precisaria ser
+ * `<style set:html={customCode.css}>`, como já é feito logo abaixo para o
+ * `htmlHead`. Enquanto isso não for corrigido no pacote, todo CSS de loja
+ * precisa vir por este arquivo.
+ */
+
+:root {
+  --custom-font-sans: 'Inter';
+  --font-brand: 'Fraunces', Georgia, serif;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -20,27 +51,28 @@ a, button, button > *, [role=button], [role=button] > * {
   hover:text-primary-bold active:text-primary-subtle;
 }
 
+/* Botão em pílula, sem sombra: o nicho não usa relevo. */
 [class*=ui-btn] {
-  @apply inline-block text-base font-medium px-4 py-2 rounded
-  border-2 border-transparent underline-offset-4 decoration-2
-  shadow focus:ring-1 focus:ring-offset-1 active:ring-2;
+  @apply inline-block text-sm font-medium px-6 py-2.5 rounded-full
+  border border-transparent underline-offset-4 decoration-2
+  tracking-wide focus:ring-1 focus:ring-offset-1 active:ring-2;
 }
 .ui-btn-sm {
-  @apply text-sm px-3 py-1.5 border-1;
+  @apply text-xs px-4 py-1.5;
 }
 .ui-btn-lg {
-  @apply text-lg font-bold px-6 py-3 lg:text-base lg:py-2.5 active:ring-3;
+  @apply text-base px-8 py-3.5 lg:py-3 active:ring-3;
 }
 .ui-btn-primary {
   @apply primary border-primary hover:primary-bold ring-primary/30;
 }
 .ui-btn-secondary {
-  @apply bg-secondary-100/50 text-secondary border-secondary
-  hover:secondary ring-secondary/30;
+  @apply bg-transparent text-primary border-primary
+  hover:primary ring-secondary/30;
 }
 .ui-btn-contrast {
   @apply bg-white text-primary hover:bg-primary-100 ring-white/30
-  decoration-primary-300 underline shadow-none;
+  decoration-primary-300 shadow-none;
 }
 .ui-btn-danger {
   @apply bg-danger-50 text-danger-700 border-danger-100
@@ -48,16 +80,21 @@ a, button, button > *, [role=button], [role=button] > * {
   hover:border-danger-600 ring-danger-600/30;
 }
 
+/*
+ * Título editorial: serifada em peso leve, tracking negativo e sem itálico.
+ * É o oposto do display do starter — e é o que separa esta loja das outras
+ * nove antes mesmo de a cor aparecer.
+ */
 .ui-text-brand, .ui-title {
-  @apply font-brand font-black italic;
+  @apply font-brand font-normal not-italic;
 }
 .ui-title {
-  @apply text-3xl xl:text-5xl text-balance;
+  @apply text-3xl xl:text-[2.75rem] leading-[1.1] tracking-[-0.02em] text-balance;
 }
 
 [class*=ui-badge] {
-  @apply text-center px-2.5 py-0.5 rounded-md font-semibold
-  inline-block bg-secondary-200 text-secondary-900;
+  @apply text-center px-3 py-0.5 rounded-full text-xs font-medium
+  uppercase tracking-wider inline-block bg-secondary-100 text-secondary-900;
 }
 [class*=ui-badge-pill] {
   @apply text-sm leading-relaxed py-0 rounded-full;
@@ -71,17 +108,18 @@ a, button, button > *, [role=button], [role=button] > * {
 
 .ui-alert {
   @apply bg-warning-100 text-warning-800 border-warning-200
-  border text-base rounded px-4 py-3;
+  border text-base rounded-lg px-4 py-3;
 }
 
+/* Respiro maior entre seções: o nicho vive de espaço em branco. */
 [class*=ui-section] {
   @apply w-full mx-auto px-[1px] max-w-[calc(100vw-2rem)]
   sm:max-w-[calc(100vw-3rem)] md:max-w-[calc(100vw-4rem)]
   xl:max-w-[min(80rem,calc(100vw-6rem))];
 }
 .ui-section {
-  @apply my-6 md:my-8;
+  @apply my-10 md:my-16;
 }
 .ui-section-slim {
-  @apply my-3;
+  @apply my-4;
 }
