@@ -42,69 +42,6 @@ const tons = [
   { nome: '70 Ébano', hex: '#553524' },
 ];
 
-/*
- * O ritual, passo a passo.
- *
- * A seção prometia cadência ("O ritual é diário. A recompra não precisa ser
- * manual.") mas não mostrava o ritual — só um botão. Sem os passos, a promessa
- * de recorrência não tem do que se agarrar: o cliente não sabe quantos itens
- * são, em que ordem entram nem o que acaba primeiro.
- *
- * Os links vão para `/s?q=` e NÃO para `/s/<termo>`: no build estático das
- * demos só `/s/` é pré-renderizado, então `/s/hidratante` cai na página de
- * erro. Com query string a busca resolve no cliente e funciona nos dois modos.
- */
-const ritual = [
-  {
-    n: '01',
-    momento: 'Manhã e noite',
-    nome: 'Limpeza',
-    texto: 'Tira oleosidade, poluição e resíduo de maquiagem. É o passo que '
-      + 'acaba mais rápido — e o primeiro a furar quando a recompra é manual.',
-    href: '/s?q=limpeza+facial',
-  },
-  {
-    n: '02',
-    momento: '2× por semana',
-    nome: 'Esfoliação',
-    texto: 'Renova a superfície e faz o resto do ritual penetrar. Rende meses; '
-      + 'entra na assinatura com cadência própria, não mensal.',
-    href: '/s?q=esfoliante',
-  },
-  {
-    n: '03',
-    momento: 'Manhã ou noite',
-    nome: 'Tratamento',
-    texto: 'O ativo que resolve o seu problema — vitamina C de manhã, ácido '
-      + 'hialurônico à noite. É onde o resultado aparece e onde o erro custa.',
-    href: '/s?q=s%C3%A9rum',
-  },
-  {
-    n: '04',
-    momento: 'Noite',
-    nome: 'Área dos olhos',
-    texto: 'Pele mais fina, fórmula própria. Passo opcional que vira essencial '
-      + 'depois dos trinta — e que quase ninguém lembra de repor.',
-    href: '/s?q=%C3%A1rea+dos+olhos',
-  },
-  {
-    n: '05',
-    momento: 'Manhã e noite',
-    nome: 'Hidratação',
-    texto: 'Sela tudo que veio antes. Se falhar, o tratamento do passo 03 '
-      + 'trabalha sozinho e entrega menos do que poderia.',
-    href: '/s?q=hidratante+facial',
-  },
-  {
-    n: '06',
-    momento: 'Manhã, todo dia',
-    nome: 'Proteção solar',
-    texto: 'O único passo que, se cair, invalida os outros cinco. Acaba junto '
-      + 'com a limpeza — por isso os dois puxam a cadência da assinatura.',
-    href: '/s?q=protetor+solar',
-  },
-];
-
 const ativos = [
   {
     nome: 'Ácido hialurônico',
@@ -187,53 +124,6 @@ const ativos = [
           <p class="mt-2 text-sm leading-relaxed text-base-700">{texto}</p>
         </div>
       ))}
-    </div>
-
-    <div id="ritual" class="mt-12 rounded bg-primary p-8 text-white md:p-10">
-      <div class="max-w-2xl">
-        <p class="mb-2 text-sm font-semibold uppercase tracking-widest
-          text-white/70">
-          Seis passos, cadências diferentes
-        </p>
-        <h3 class="text-xl font-bold md:text-2xl">
-          Sua rotina tem cadência. Sua loja também devia ter.
-        </h3>
-        <p class="mt-2 text-white/90">
-          O ritual é diário, a recompra não precisa ser manual. Cada passo acaba
-          num ritmo — a limpeza em semanas, o esfoliante em meses. Quem assina
-          escolhe a cadência de cada um, e não um pacote fechado.
-        </p>
-      </div>
-
-      <ol class="mt-8 grid gap-px overflow-hidden rounded bg-white/20
-        md:grid-cols-2 lg:grid-cols-3">
-        {ritual.map(({ n, momento, nome, texto, href }) => (
-          <li class="bg-primary p-5">
-            <a href={href} class="group block no-underline">
-              <div class="flex items-baseline gap-2">
-                <span class="font-mono text-xs text-white/60">{n}</span>
-                <span class="text-xs font-semibold uppercase tracking-wider
-                  text-white/70">{momento}</span>
-              </div>
-              <p class="mt-1 text-lg font-bold text-white
-                group-hover:underline">{nome}</p>
-              <p class="mt-1.5 text-sm leading-relaxed text-white/85">{texto}</p>
-            </a>
-          </li>
-        ))}
-      </ol>
-
-      <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-        <a
-          href="/p/rituais"
-          class="inline-block shrink-0 rounded bg-white px-6 py-3 text-center
-          font-semibold text-primary transition hover:bg-base-100"
-        >Como funciona a assinatura</a>
-        <p class="text-sm text-white/70">
-          Demonstração de vitrine: a assinatura por passo ainda não está ligada
-          ao catálogo.
-        </p>
-      </div>
     </div>
 
   </div>

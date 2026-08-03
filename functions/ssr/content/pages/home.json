@@ -42,10 +42,16 @@
       "page": 1
     },
     {
+      "type": "c:ritual"
+    },
+    {
       "type": "c:cruzamento-filtros"
     },
     {
       "type": "c:nicho-beleza"
+    },
+    {
+      "type": "c:antes-e-depois"
     },
     {
       "type": "banners-grid",

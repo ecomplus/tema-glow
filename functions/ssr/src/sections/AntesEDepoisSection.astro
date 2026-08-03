@@ -1,0 +1,148 @@
+---
+/*
+ * Antes e depois — comparador de arrastar.
+ *
+ * O bloco existe em todo tema de skincare de topo, e a estrutura é a mesma:
+ * duas fotos sobrepostas e uma alça que revela uma sobre a outra.
+ *
+ * O QUE ESTÁ AQUI É A ESTRUTURA, E DE PROPÓSITO. Não coloquei foto de pele:
+ *
+ * 1. Antes e depois de tratamento é peça publicitária regulada. No Brasil a
+ *    comunicação de cosmético segue as regras da Anvisa, e imagem de resultado
+ *    exige comprovação — não é decisão de tema, é de quem vende.
+ * 2. Foto de rosto de pessoa real exige autorização de uso de imagem, por
+ *    escrito, com prazo e finalidade.
+ *
+ * Um par de fotos genéricas do banco de imagens aqui insinuaria um resultado
+ * que não aconteceu. O lojista troca os dois `img` por fotos dele, com o
+ * consentimento e a revisão que o caso pede, e o componente funciona.
+ *
+ * O comparador é CSS + um `input[type=range]`: sem JavaScript de biblioteca,
+ * funciona com teclado e não quebra se o script não carregar.
+ */
+export type Props = { cmsPreview?: Record<string, unknown> };
+
+const legendas = [
+  { rotulo: 'Antes', texto: 'Foto da cliente no início do ritual' },
+  { rotulo: 'Depois', texto: 'Mesma luz, mesmo ângulo, oito semanas depois' },
+];
+---
+
+<section class="ui-section">
+  <div class="mx-auto max-w-screen-xl px-4">
+    <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">
+      Prova
+    </p>
+    <h2 class="text-2xl font-bold text-base-900 md:text-3xl">
+      A embalagem não convence ninguém. A pele convence.
+    </h2>
+    <p class="mt-3 max-w-2xl text-base-700">
+      Em skincare a decisão vem da prova, e a prova é a pele depois de algumas
+      semanas — na mesma luz e no mesmo ângulo, senão não vale.
+    </p>
+
+    <div class="mt-10 grid items-start gap-10 md:grid-cols-[minmax(0,32rem)_1fr]">
+      <!--
+        `--pos` é movido pelo input; o clip-path do painel de cima acompanha.
+        Sem isso o comparador precisaria de JS só para arrastar.
+      -->
+      <figure class="antes-depois relative overflow-hidden rounded-lg
+        border border-base-200 bg-base-50" style="--pos:50%">
+        <div class="grid aspect-[4/5] place-items-center bg-base-100
+          text-center">
+          <div class="px-6">
+            <p class="text-xs font-semibold uppercase tracking-widest
+              text-base-500">Depois</p>
+            <p class="mt-2 text-sm text-base-600">
+              Espaço da foto do lojista
+            </p>
+          </div>
+        </div>
+        <div
+          class="antes-depois-topo absolute inset-0 grid place-items-center
+          border-r border-white bg-base-200 text-center"
+        >
+          <div class="px-6">
+            <p class="text-xs font-semibold uppercase tracking-widest
+              text-base-500">Antes</p>
+            <p class="mt-2 text-sm text-base-600">
+              Espaço da foto do lojista
+            </p>
+          </div>
+        </div>
+        <label class="sr-only" for="AntesDepois">
+          Arraste para comparar antes e depois
+        </label>
+        <input
+          id="AntesDepois"
+          type="range"
+          min="0"
+          max="100"
+          value="50"
+          class="antes-depois-alca absolute inset-x-0 bottom-0 top-0 w-full
+          cursor-ew-resize appearance-none bg-transparent"
+        />
+      </figure>
+
+      <div>
+        <ul class="grid list-none gap-5 pl-0">
+          {legendas.map(({ rotulo, texto }) => (
+            <li class="border-l-2 border-primary pl-4">
+              <p class="font-semibold text-base-900">{rotulo}</p>
+              <p class="mt-1 text-sm leading-relaxed text-base-600">{texto}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-6 rounded border border-base-200 bg-base-50 p-5">
+          <p class="text-sm font-semibold text-base-900">
+            Antes de publicar as suas fotos
+          </p>
+          <p class="mt-2 text-sm leading-relaxed text-base-600">
+            Imagem de resultado em cosmético é peça publicitária regulada, e
+            foto de cliente exige autorização de uso de imagem por escrito. É
+            por isso que este bloco vem sem foto: a estrutura é do tema, o
+            conteúdo e a adequação são do lojista.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* O painel de cima é cortado na posição da alça. */
+  .antes-depois-topo {
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  /* A alça: trilho invisível, polegar visível ocupando a altura toda. */
+  .antes-depois-alca::-webkit-slider-thumb {
+    appearance: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    background: #fff;
+    border: 2px solid var(--c-primary, #999);
+    cursor: ew-resize;
+  }
+  .antes-depois-alca::-moz-range-thumb {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    background: #fff;
+    border: 2px solid var(--c-primary, #999);
+    cursor: ew-resize;
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.antes-depois').forEach((fig) => {
+    const alca = fig.querySelector('.antes-depois-alca') as HTMLInputElement | null;
+    if (!alca) return;
+    const mover = () => {
+      (fig as HTMLElement).style.setProperty('--pos', `${alca.value}%`);
+    };
+    alca.addEventListener('input', mover);
+    mover();
+  });
+</script>

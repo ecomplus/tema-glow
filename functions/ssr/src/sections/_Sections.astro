@@ -12,6 +12,8 @@ import ProductDetailsSection from '~/sections/ProductDetailsSection.astro';
 import SearchShowcaseSection from '~/sections/SearchShowcaseSection.astro';
 import CruzamentoFiltrosSection from '~/sections/CruzamentoFiltrosSection.astro';
 import NichoBelezaSection from '~/sections/NichoBelezaSection.astro';
+import RitualSection from '~/sections/RitualSection.astro';
+import AntesEDepoisSection from '~/sections/AntesEDepoisSection.astro';
 
 const { routeContext } = Astro.locals;
 const { sections } = await usePageSections({
@@ -64,6 +66,10 @@ cause route resource is required to define sections from content. */
         return <div data-foo={props.foo}></div>;
       case 'c:nicho-beleza':
         return <NichoBelezaSection {...props} />;
+      case 'c:ritual':
+        return <RitualSection {...props} />;
+      case 'c:antes-e-depois':
+        return <AntesEDepoisSection {...props} />;
       default:
         return <div data-section={type}></div>;
     }
