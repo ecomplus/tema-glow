@@ -133,9 +133,8 @@ const legendas = [
           </p>
           <p class="mt-2 text-sm leading-relaxed text-base-600">
             Imagem de resultado em cosmético é peça publicitária regulada, e
-            foto de cliente exige autorização de uso de imagem por escrito. É
-            por isso que este bloco vem sem foto: a estrutura é do tema, o
-            conteúdo e a adequação são do lojista.
+            foto de cliente exige autorização de uso de imagem por escrito. O
+            tema entrega a estrutura; o conteúdo e a adequação são do lojista.
           </p>
         </div>
       </div>
@@ -143,7 +142,19 @@ const legendas = [
   </div>
 </section>
 
-<style>
+<!--
+  `is:inline` de propósito, e não o <style> escopado do Astro.
+
+  O escopado funciona, mas o Astro o empacota num chunk de CSS por rota — e
+  nesta build ele caiu num arquivo que a home NÃO carrega. Resultado: o
+  `clip-path` computava `none`, o painel de cima não era cortado e o "antes"
+  cobria o "depois" inteiro. Comprovado no navegador: a home puxava
+  `_slug_.CcsOJHyq.css` e a regra estava em `_slug_.BSS7Go5e.css`.
+
+  Com `is:inline` o CSS vai junto do HTML e não depende de qual chunk a rota
+  resolve. As classes já têm prefixo próprio, então não ter escopo não colide.
+-->
+<style is:inline>
   /* O painel de cima é cortado na posição da alça. */
   .antes-depois-topo {
     clip-path: inset(0 calc(100% - var(--pos)) 0 0);
@@ -168,12 +179,13 @@ const legendas = [
   }
 </style>
 
-<script>
-  document.querySelectorAll('.antes-depois').forEach((fig) => {
-    const alca = fig.querySelector('.antes-depois-alca') as HTMLInputElement | null;
+<!-- `is:inline` pelo mesmo motivo do <style>: não depender do chunk da rota. -->
+<script is:inline>
+  document.querySelectorAll('.antes-depois').forEach(function (fig) {
+    var alca = fig.querySelector('.antes-depois-alca');
     if (!alca) return;
-    const mover = () => {
-      (fig as HTMLElement).style.setProperty('--pos', `${alca.value}%`);
+    var mover = function () {
+      fig.style.setProperty('--pos', alca.value + '%');
     };
     alca.addEventListener('input', mover);
     mover();
