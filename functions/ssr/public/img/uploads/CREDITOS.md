@@ -14,3 +14,15 @@ registrados por cortesia e para rastreabilidade.
 | `banner-skincare.jpg` | Banner: skincare | ibnu ihza (@mahendra_10) | https://unsplash.com/photos/skincare-products-with-green-leaves-on-a-beige-surface-Z7u2bpbE65Q |
 | `banner-rituais.jpg` | Banner: rituais e kits | Content Pixie (@contentpixie) | https://unsplash.com/photos/person-holding-white-plastic-bottle-pouring-white-liquid-on-white-ceramic-mug-TxBQ7yLj6JU |
 | `banner-assinatura.jpg` | Banner: assine e economize | Christian Agbede (@chriscreations__) | https://unsplash.com/photos/woman-dries-her-face-with-a-white-towel-v9GCdC3CLFk |
+
+## Antes e depois
+
+| Arquivo | Uso | Origem |
+|---|---|---|
+| `antes-e-depois-antes.webp` | Comparador, lado "antes" | Fornecida pelo lojista |
+| `antes-e-depois-depois.webp` | Comparador, lado "depois" | Fornecida pelo lojista |
+
+Diferente das demais, estas duas **não** são do Unsplash: são fotografias de
+uma pessoa real, entregues para este uso. Foto de cliente exige autorização de
+uso de imagem por escrito, e imagem de resultado em cosmético segue as regras
+de publicidade do setor — as duas coisas são responsabilidade de quem publica.
