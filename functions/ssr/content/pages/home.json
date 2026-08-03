@@ -25,7 +25,7 @@
         "href": "",
         "title": "O ritual é diário. A recompra não precisa ser manual.",
         "subtitle": "Monte sua rotina, escolha a cadência e receba antes de acabar. Pausa e cancelamento pelo painel.",
-        "buttonLink": "/rituais",
+        "buttonLink": "/p/rituais",
         "buttonText": "Montar meu ritual"
       }
     ]
@@ -60,14 +60,14 @@
         {
           "img": "/img/uploads/banner-rituais.jpg",
           "alt": "Gua sha e rolo de jade sobre superfície clara, ao lado de óleo facial",
-          "href": "/rituais",
+          "href": "/p/rituais",
           "title": "Rituais",
           "subtitle": "Kits montados por objetivo"
         },
         {
           "img": "/img/uploads/banner-assinatura.jpg",
           "alt": "Mulher com turbante de toalha secando o rosto após a limpeza de pele",
-          "href": "/rituais",
+          "href": "/p/rituais",
           "title": "Assine e economize",
           "subtitle": "Reposição na cadência da sua pele"
         }
