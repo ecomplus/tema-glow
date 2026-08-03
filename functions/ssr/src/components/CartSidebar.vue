@@ -48,6 +48,10 @@
         text-base-700">
         Amostra de sérum inclusa em pedidos acima de R$ 149
       </div>
+      <CartSuggestedProducts
+        v-if="suggestedProductIds.length"
+        :ordered-product-ids="suggestedProductIds"
+      />
     </article>
     <footer class="border-t border-base-100 px-6 pb-4 pt-5">
       <div class="flex items-baseline justify-between">
@@ -78,6 +82,8 @@ import { shoppingCart, totalItems } from '@@sf/state/shopping-cart';
 import CheckoutLink from '@@sf/components/CheckoutLink.vue';
 import Prices from '~/components/Prices.vue';
 import CartItem from '~/components/CartItem.vue';
+import CartSuggestedProducts from '~/components/CartSuggestedProducts.vue';
+import { suggestedProductIds } from '~/state/cart-suggested-products';
 
 const emit = defineEmits(['close']);
 const progressoFrete = computed(() => {
