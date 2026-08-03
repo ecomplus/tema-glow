@@ -22,6 +22,18 @@
  */
 export type Props = { cmsPreview?: Record<string, unknown> };
 
+/*
+ * Para ligar as fotos: coloque os dois arquivos em
+ * `functions/ssr/public/img/uploads/` e preencha os dois caminhos abaixo.
+ * Enquanto forem `null`, entram os quadros de espaço reservado.
+ *
+ * As duas fotos precisam ter o MESMO enquadramento, luz e distância — é o que
+ * separa uma comparação de um truque de fotografia, e é a primeira coisa que
+ * o consumidor desconfia.
+ */
+const FOTO_ANTES: string | null = null;
+const FOTO_DEPOIS: string | null = null;
+
 const legendas = [
   { rotulo: 'Antes', texto: 'Foto da cliente no início do ritual' },
   { rotulo: 'Depois', texto: 'Mesma luz, mesmo ângulo, oito semanas depois' },
@@ -48,27 +60,48 @@ const legendas = [
       -->
       <figure class="antes-depois relative overflow-hidden rounded-lg
         border border-base-200 bg-base-50" style="--pos:50%">
-        <div class="grid aspect-[4/5] place-items-center bg-base-100
-          text-center">
-          <div class="px-6">
-            <p class="text-xs font-semibold uppercase tracking-widest
-              text-base-500">Depois</p>
-            <p class="mt-2 text-sm text-base-600">
-              Espaço da foto do lojista
-            </p>
-          </div>
-        </div>
-        <div
-          class="antes-depois-topo absolute inset-0 grid place-items-center
-          border-r border-white bg-base-200 text-center"
-        >
-          <div class="px-6">
-            <p class="text-xs font-semibold uppercase tracking-widest
-              text-base-500">Antes</p>
-            <p class="mt-2 text-sm text-base-600">
-              Espaço da foto do lojista
-            </p>
-          </div>
+        {FOTO_DEPOIS
+          ? <img
+              src={FOTO_DEPOIS}
+              alt="Depois do ritual"
+              width="640"
+              height="800"
+              loading="lazy"
+              decoding="async"
+              class="block aspect-[4/5] w-full object-cover"
+            />
+          : <div class="grid aspect-[4/5] place-items-center bg-base-100
+              text-center">
+              <div class="px-6">
+                <p class="text-xs font-semibold uppercase tracking-widest
+                  text-base-500">Depois</p>
+                <p class="mt-2 text-sm text-base-600">
+                  Espaço da foto do lojista
+                </p>
+              </div>
+            </div>}
+
+        <div class="antes-depois-topo absolute inset-0 border-r border-white">
+          {FOTO_ANTES
+            ? <img
+                src={FOTO_ANTES}
+                alt="Antes do ritual"
+                width="640"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                class="block size-full object-cover"
+              />
+            : <div class="grid size-full place-items-center bg-base-200
+                text-center">
+                <div class="px-6">
+                  <p class="text-xs font-semibold uppercase tracking-widest
+                    text-base-500">Antes</p>
+                  <p class="mt-2 text-sm text-base-600">
+                    Espaço da foto do lojista
+                  </p>
+                </div>
+              </div>}
         </div>
         <label class="sr-only" for="AntesDepois">
           Arraste para comparar antes e depois

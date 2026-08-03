@@ -27,6 +27,30 @@
         "subtitle": "Monte sua rotina, escolha a cadência e receba antes de acabar. Pausa e cancelamento pelo painel.",
         "buttonLink": "/p/rituais",
         "buttonText": "Montar meu ritual"
+      },
+      {
+        "startsAt": "",
+        "endsAt": "",
+        "img": "",
+        "mobileImg": "",
+        "alt": "",
+        "href": "",
+        "title": "Cada passo tem a sua cadência",
+        "subtitle": "A limpeza acaba em semanas, o esfoliante em meses. Você escolhe o intervalo de cada item, não um pacote fechado.",
+        "buttonLink": "/p/rituais",
+        "buttonText": "Ver as cadências"
+      },
+      {
+        "startsAt": "",
+        "endsAt": "",
+        "img": "",
+        "mobileImg": "",
+        "alt": "",
+        "href": "",
+        "title": "Pausa e cancelamento pelo painel",
+        "subtitle": "Sem prazo mínimo e sem falar com atendimento. A pele muda com a estação, a assinatura acompanha.",
+        "buttonLink": "/p/rituais",
+        "buttonText": "Como funciona"
       }
     ]
   },
@@ -40,9 +64,6 @@
       "isShuffle": false,
       "limit": 12,
       "page": 1
-    },
-    {
-      "type": "c:ritual"
     },
     {
       "type": "c:cruzamento-filtros"
