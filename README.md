@@ -55,9 +55,10 @@ renderizam normalmente.
   `product.specifications` por `src/lib/specs.ts` (ativo, tipo de pele, passo, volume). Produto sem a chave
   simplesmente não mostra o dado. Na demo quem preenche é
   `demo-catalog/specs-curadas.mjs`.
-- **Busca e relacionados ficam no nicho** por `fixedParams` em
-  `content/pages/search.json`. A demo divide a loja 1011 com outros quinze
-  temas. Loja com catálogo próprio pode apagar esse campo.
+- **A busca fica no nicho só na loja 1011**, que a demo divide com outros quinze
+  temas. O recorte mora em `src/lib/escopo-demo.ts` e não vale em outra loja:
+  lá a busca cobre o catálogo inteiro. Relacionados seguem a categoria do
+  próprio produto em qualquer loja.
 
 ## Pendências conhecidas
 
