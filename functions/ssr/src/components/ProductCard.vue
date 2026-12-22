@@ -50,7 +50,7 @@
         </span>
       </div>
 
-      <div class="flex grow flex-col justify-between pt-3">
+      <div class="flex grow flex-col pt-3 [&>:last-child]:mt-auto">
         <component
           :is="headingTag"
           class="line-clamp-2 text-sm font-normal leading-snug no-underline"
@@ -61,6 +61,7 @@
         >
           {{ title }}
         </component>
+        <p v-if="ficha" class="mt-1 text-xs text-base-500">{{ ficha }}</p>
         <div class="pt-2">
           <div v-if="isActive" class="[&_*]:font-medium">
             <Prices :product="product" />
@@ -96,6 +97,7 @@ import {
 } from '@@sf/composables/use-product-card';
 import { isMobile } from '@@sf/sf-lib';
 import { getAbValue } from '@@sf/state/ab-experiment';
+import { textoSpec, useSpecs } from '~/lib/specs';
 import Prices from '~/components/Prices.vue';
 
 export type Props = UseProductCardProps & {
@@ -117,6 +119,16 @@ const {
   isFailedToCart,
 } = useProductCard(props as UseProductCardProps);
 const card = ref<HTMLElement | null>(null);
+
+/* Ativo e volume: o que o tema promete na home tem de estar no card. */
+const specs = useSpecs(product);
+const ficha = computed(() => {
+  return ['ativo', 'acabamento', 'volume']
+    .map((chave) => textoSpec(specs.value, chave))
+    .filter(Boolean)
+    .join(' · ');
+});
+
 const isHovered = useElementHover(card);
 const wasHoveredOnce = ref(false);
 const unwatch = watch(isHovered, () => {

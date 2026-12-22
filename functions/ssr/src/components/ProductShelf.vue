@@ -1,16 +1,22 @@
 <template>
   <section class="w-full overflow-x-hidden py-0.5">
     <div class="ui-section">
-      <div v-if="title" class="mx-auto mb-4 max-w-prose text-center">
-        <h3>
-          <ALink
-            :href="titleLink"
-            class="text-3xl text-base-700 ui-text-brand"
-            :class="titleLink && 'ui-link decoration-primary/60'"
-          >
-            {{ title }}
-          </ALink>
-        </h3>
+      <div
+        v-if="title"
+        class="mb-8 text-center"
+      >
+        <h2 class="text-3xl text-base-900 ui-text-brand md:text-4xl">
+          {{ title }}
+        </h2>
+        <ALink
+          v-if="titleLink"
+          :href="titleLink"
+          class="mt-2 inline-block text-sm font-semibold text-primary no-underline
+          hover:underline"
+          :aria-label="`Ver tudo em ${title}`"
+        >
+          Ver tudo
+        </ALink>
       </div>
       <Component
         :is="isGrid ? 'ul' : 'Carousel'"
@@ -19,7 +25,7 @@
       >
         <li
           v-for="(product, i) in products" :key="`${i}-${product._id}`"
-          class="shrink-0 basis-1/2 md:basis-1/3 lg:basis-1/4"
+          class="shrink-0 basis-[46%] md:basis-1/3 lg:basis-1/4"
         >
           <ProductCard :product :list-name />
         </li>
@@ -27,9 +33,9 @@
           <DefineCarouselControl v-slot="{ isPrev }">
             <CarouselControl
               v-show="products.length > 2"
-              class=":uno: !top-1/2 size-12 rounded-full bg-transparent
-              text-3xl !leading-none text-primary ring-black/5 backdrop-blur-md
-              transition-opacity group-hover/shelf:opacity-90
+              class=":uno: !top-1/2 size-12 rounded-full bg-transparent text-3xl
+              !leading-none text-primary ring-black/5 backdrop-blur-md transition-opacity
+              group-hover/shelf:opacity-90 max-lg:hidden
               lg:bg-white/80 lg:text-2xl lg:opacity-0
               lg:shadow-sm lg:ring-1 lg:hover:bg-primary-200"
               :class="isPrev ? '!-left-4' : '!-right-4'"
