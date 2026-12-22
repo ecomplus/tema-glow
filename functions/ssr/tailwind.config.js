@@ -28,6 +28,12 @@ import { genTailwindConfig } from '@cloudcommerce/storefront/config/storefront.t
  */
 const themeOptions = {
   generalIconSets: [iPhosphor],
+  /*
+   * O pacote apelida `i-close` para `x-mark`, nome do heroicons. No conjunto
+   * deste tema ele se chama `x`: sem o apelido o botão de fechar do menu,
+   * da busca e do carrinho sai vazio, e o build só avisa no meio do log.
+   */
+  iconAliases: { close: 'x' },
   baseColor: {
     50: '#fffcfa',
     100: '#faf0ec',

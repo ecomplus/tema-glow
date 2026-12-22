@@ -67,7 +67,7 @@
           <button
             type="submit"
             :aria-label="$t.i19searchProducts"
-            @click="toggleSearch"
+            @click="(ev) => isSearchOpen && searchTerm || toggleSearch(ev)"
           >
             <i
               class="size-7 i-magnifying-glass
@@ -113,7 +113,7 @@
       :class="isSticky ? 'lg:mt-2' : null"
     >
       <ShopHeaderMenu
-        v-bind="{ inlineMenuTrees }"
+        v-bind="{ inlineMenuTrees, atalhos }"
         class="[&_h3]:text-[0.6875rem] [&_h3]:font-medium [&_h3]:uppercase
         [&_h3]:tracking-[0.18em] [&_ul]:gap-8"
       />
@@ -134,7 +134,7 @@
         maxHeight: `calc(100dvh - ${sidenavPosTop})`,
       }"
     >
-      <ShopSidenav class="pt-6" v-bind="{ categoryTrees }" />
+      <ShopSidenav class="pt-6" v-bind="{ categoryTrees, atalhos }" />
     </Drawer>
     <Drawer
       v-model="isSearchOpen"
@@ -149,7 +149,7 @@
       :class="isSticky ? 'mt-2 md:mt-3' : 'mt-3 sm:mt-4 md:mt-5'"
     >
       <Suspense>
-        <SearchModal v-if="isSearchOpenOnce" :term="quickSearchTerm" />
+        <SearchModal v-if="isSearchOpenOnce" :term="quickSearchTerm" :escopo="escopoBusca" />
         <template #fallback>
           <div class="container mx-auto">
             <Skeleton class="p-6" is-large is-bold />
@@ -178,6 +178,8 @@
 </template>
 
 <script setup lang="ts">
+import type { EscopoBusca } from '~/lib/escopo-busca';
+import type { Atalho } from '~/components/ShopHeaderMenu.vue';
 import {
   type Props as UseShopHeaderProps,
   useShopHeader,
@@ -187,7 +189,10 @@ import Drawer from '@@sf/components/Drawer.vue';
 import ShopSidenav from '~/components/ShopSidenav.vue';
 import ShopHeaderMenu from '~/components/ShopHeaderMenu.vue';
 
-export type Props = Omit<UseShopHeaderProps, 'header'>
+export type Props = Omit<UseShopHeaderProps, 'header'> & {
+  atalhos?: Atalho[];
+  escopoBusca?: EscopoBusca;
+}
 const SearchModal = defineAsyncComponent(() => import('~/components/SearchModal.vue'));
 const CartSidebar = defineAsyncComponent(() => import('~/components/CartSidebar.vue'));
 const AccountMenu = defineAsyncComponent(async () => {

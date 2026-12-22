@@ -31,7 +31,23 @@
       ],
       "random": 0
     },
-    "isAlphabeticalSortSubmenu": false
+    "isAlphabeticalSortSubmenu": false,
+    "custom": {
+      "atalhos": [
+        {
+          "title": "Protetor solar",
+          "href": "/skincare?f%5Cspecifications.passo.value=proteger"
+        },
+        {
+          "title": "Olhos",
+          "href": "/maquiagem?f%5Cspecifications.tipo.value=olhos"
+        },
+        {
+          "title": "Rituais",
+          "href": "/p/rituais"
+        }
+      ]
+    }
   },
   "footer": {
     "categoriesList": {
