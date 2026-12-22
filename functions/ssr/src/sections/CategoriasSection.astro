@@ -1,0 +1,92 @@
+---
+/*
+  ATALHOS VISUAIS — variante Glow (beleza).
+
+  Todo líder de mercado abre a home com o departamento ILUSTRADO logo abaixo
+  do hero (referência: Sallve e Sephora). Até aqui este tema só tinha o menu de
+  texto, e quem rolava a página não descobria o tamanho do catálogo.
+
+  Círculos na ordem do ritual (limpar, tratar, hidratar, proteger) e só
+  depois maquiagem.
+
+  Os links são categoria ou categoria + especificação, no formato que a vitrine
+  de busca lê da URL (`?f%5Cspecifications.<chave>.value=`). Nunca `/s/<termo>`:
+  essa rota não existe no build estático e cai na página de erro.
+*/
+import type { CmsFields, InferCmsOutput } from '@@sf/content';
+import Picture from '@@sf/components/Picture.astro';
+
+export const cmsFields = ({
+  title: {
+    widget: 'string',
+    label: { pt: 'Título', en: 'Title' },
+  },
+  items: {
+    widget: 'list',
+    label: { pt: 'Atalhos', en: 'Shortcuts' },
+    summary: '{{fields.title}}',
+    fields: {
+      title: {
+        widget: 'string',
+        label: { pt: 'Nome', en: 'Name' },
+      },
+      subtitle: {
+        widget: 'string',
+        label: { pt: 'Apoio', en: 'Support text' },
+      },
+      href: {
+        widget: 'string',
+        label: { pt: 'Link', en: 'Link' },
+      },
+      img: {
+        widget: 'image',
+        label: { pt: 'Foto', en: 'Photo' },
+      },
+    },
+  },
+}) as const satisfies CmsFields;
+
+export type Props = InferCmsOutput<typeof cmsFields>;
+const { title = 'O que a sua pele pede hoje?', items = [] } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="ui-section">
+    <h2 class="mb-6 text-center text-2xl text-base-900 ui-text-brand md:text-3xl">
+      {title}
+    </h2>
+    <ul class="flex snap-x gap-4 overflow-x-auto pb-2 md:justify-between md:gap-6
+      md:overflow-visible">
+      {items.map((item) => (
+        <li class="w-28 shrink-0 snap-start md:w-auto md:flex-1">
+          <a
+            href={item.href || '/s'}
+            class="group block text-center no-underline"
+          >
+            <div class="mx-auto overflow-hidden rounded-full bg-primary-100 ring-1
+            ring-primary-200 ring-offset-4 ring-offset-base-50 transition
+            group-hover:ring-2 group-hover:ring-primary md:max-w-36">
+              <Picture
+                src={item.img}
+                alt=""
+                widths={[200, 400, 640]}
+                sizes="(min-width: 768px) 16vw, 33vw"
+                loading="lazy"
+                class="aspect-square w-full object-cover transition duration-500
+              group-hover:scale-105"
+              />
+            </div>
+            <div class="mt-4">
+              <h3 class="text-sm font-semibold text-base-900">
+                {item.title}
+              </h3>
+              {item.subtitle && (
+                <p class="mt-0.5 text-xs text-base-500">{item.subtitle}</p>
+              )}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

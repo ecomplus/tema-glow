@@ -21,6 +21,10 @@ registrados por cortesia e para rastreabilidade.
 |---|---|---|
 | `antes-e-depois-antes.webp` | Comparador, lado "antes" | Fornecida pelo lojista |
 | `antes-e-depois-depois.webp` | Comparador, lado "depois" | Fornecida pelo lojista |
+| `cat-skincare-02.jpg` | Atalho visual: Limpar | Unsplash (mesma foto do produto DEMO-NICHO-skincare-02) | https://images.unsplash.com/photo-1763986668655-413d55a24f6a |
+| `cat-skincare-01.jpg` | Atalho visual: Tratar | Unsplash (mesma foto do produto DEMO-NICHO-skincare-01) | https://images.unsplash.com/photo-1710410815589-dd83514104d0 |
+| `cat-maquiagem-04.jpg` | Atalho visual: Rosto | Unsplash (mesma foto do produto DEMO-NICHO-maquiagem-04) | https://images.unsplash.com/photo-1701271482230-5ecaec3cd3e1 |
+| `cat-maquiagem-01.jpg` | Atalho visual: Olhos | Unsplash (mesma foto do produto DEMO-NICHO-maquiagem-01) | https://images.unsplash.com/photo-1596462502278-27bfdc403348 |
 
 Diferente das demais, estas duas **não** são do Unsplash: são fotografias de
 uma pessoa real, entregues para este uso. Foto de cliente exige autorização de

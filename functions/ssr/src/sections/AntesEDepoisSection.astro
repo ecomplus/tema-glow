@@ -45,7 +45,7 @@ const legendas = [
     <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">
       Prova
     </p>
-    <h2 class="text-2xl font-bold text-base-900 md:text-3xl">
+    <h2 class="text-2xl text-base-900 ui-text-brand md:text-3xl">
       A embalagem não convence ninguém. A pele convence.
     </h2>
     <p class="mt-3 max-w-2xl text-base-700">
@@ -62,46 +62,46 @@ const legendas = [
         border border-base-200 bg-base-50" style="--pos:50%">
         {FOTO_DEPOIS
           ? <img
-              src={FOTO_DEPOIS}
-              alt="Depois do ritual"
-              width="640"
-              height="800"
-              loading="lazy"
-              decoding="async"
-              class="block aspect-[4/5] w-full object-cover"
-            />
+            src={FOTO_DEPOIS}
+            alt="Depois do ritual"
+            width="640"
+            height="800"
+            loading="lazy"
+            decoding="async"
+            class="block aspect-[4/5] w-full object-cover"
+          />
           : <div class="grid aspect-[4/5] place-items-center bg-base-100
               text-center">
-              <div class="px-6">
-                <p class="text-xs font-semibold uppercase tracking-widest
+            <div class="px-6">
+              <p class="text-xs font-semibold uppercase tracking-widest
                   text-base-500">Depois</p>
-                <p class="mt-2 text-sm text-base-600">
+              <p class="mt-2 text-sm text-base-600">
                   Espaço da foto do lojista
-                </p>
-              </div>
-            </div>}
+              </p>
+            </div>
+          </div>}
 
         <div class="antes-depois-topo absolute inset-0 border-r border-white">
           {FOTO_ANTES
             ? <img
-                src={FOTO_ANTES}
-                alt="Antes do ritual"
-                width="640"
-                height="800"
-                loading="lazy"
-                decoding="async"
-                class="block size-full object-cover"
-              />
+              src={FOTO_ANTES}
+              alt="Antes do ritual"
+              width="640"
+              height="800"
+              loading="lazy"
+              decoding="async"
+              class="block size-full object-cover"
+            />
             : <div class="grid size-full place-items-center bg-base-200
                 text-center">
-                <div class="px-6">
-                  <p class="text-xs font-semibold uppercase tracking-widest
+              <div class="px-6">
+                <p class="text-xs font-semibold uppercase tracking-widest
                     text-base-500">Antes</p>
-                  <p class="mt-2 text-sm text-base-600">
+                <p class="mt-2 text-sm text-base-600">
                     Espaço da foto do lojista
-                  </p>
-                </div>
-              </div>}
+                </p>
+              </div>
+            </div>}
         </div>
         <label class="sr-only" for="AntesDepois">
           Arraste para comparar antes e depois
@@ -112,8 +112,8 @@ const legendas = [
           min="0"
           max="100"
           value="50"
-          class="antes-depois-alca absolute inset-x-0 bottom-0 top-0 w-full
-          cursor-ew-resize appearance-none bg-transparent"
+          class="antes-depois-alca absolute inset-0 w-full cursor-ew-resize appearance-none
+          bg-transparent"
         />
       </figure>
 
@@ -181,12 +181,12 @@ const legendas = [
 
 <!-- `is:inline` pelo mesmo motivo do <style>: não depender do chunk da rota. -->
 <script is:inline>
-  document.querySelectorAll('.antes-depois').forEach(function (fig) {
-    var alca = fig.querySelector('.antes-depois-alca');
+  document.querySelectorAll('.antes-depois').forEach((fig) => {
+    const alca = fig.querySelector('.antes-depois-alca');
     if (!alca) return;
-    var mover = function () {
+    const mover = function () {
       fig.style.setProperty('--pos', alca.value + '%');
-    };
+  };
     alca.addEventListener('input', mover);
     mover();
   });

@@ -13,7 +13,7 @@
         "href": "",
         "title": "Textura, ativo e concentração — tudo na página do produto",
         "subtitle": "Você não deveria precisar procurar o INCI no verso da embalagem para saber o que está comprando.",
-        "buttonLink": "/s/skincare",
+        "buttonLink": "/skincare",
         "buttonText": "Ver skincare"
       },
       {
@@ -56,6 +56,48 @@
   },
   "sections": [
     {
+      "type": "c:categorias",
+      "title": "O que a sua pele pede hoje?",
+      "items": [
+        {
+          "title": "Limpar",
+          "subtitle": "Passo 1",
+          "href": "/skincare?f%5Cspecifications.passo.value=limpar",
+          "img": "/img/uploads/cat-skincare-02.jpg"
+        },
+        {
+          "title": "Tratar",
+          "subtitle": "Passo 2",
+          "href": "/skincare?f%5Cspecifications.passo.value=tratar",
+          "img": "/img/uploads/cat-skincare-01.jpg"
+        },
+        {
+          "title": "Hidratar",
+          "subtitle": "Passo 3",
+          "href": "/skincare?f%5Cspecifications.passo.value=hidratar",
+          "img": "/img/uploads/banner-rituais.jpg"
+        },
+        {
+          "title": "Proteger",
+          "subtitle": "Passo 4",
+          "href": "/skincare?f%5Cspecifications.passo.value=proteger",
+          "img": "/img/uploads/banner-skincare.jpg"
+        },
+        {
+          "title": "Rosto",
+          "subtitle": "Base, blush e pó",
+          "href": "/maquiagem?f%5Cspecifications.tipo.value=rosto",
+          "img": "/img/uploads/cat-maquiagem-04.jpg"
+        },
+        {
+          "title": "Olhos",
+          "subtitle": "Máscara e sombra",
+          "href": "/maquiagem?f%5Cspecifications.tipo.value=olhos",
+          "img": "/img/uploads/cat-maquiagem-01.jpg"
+        }
+      ]
+    },
+    {
       "type": "product-shelf",
       "collectionIdAndInfo": "6a6cef224043b535fb404764:categories:Skincare:/skincare",
       "sort": "-sales",
@@ -64,6 +106,31 @@
       "isShuffle": false,
       "limit": 12,
       "page": 1
+    },
+    {
+      "type": "c:beneficios",
+      "items": [
+        {
+          "title": "Ativo no rótulo",
+          "subtitle": "Com a concentração",
+          "icon": "eyedropper"
+        },
+        {
+          "title": "Assine e pause",
+          "subtitle": "Quando quiser",
+          "icon": "arrows-clockwise"
+        },
+        {
+          "title": "Frete grátis",
+          "subtitle": "Acima de {frete}",
+          "icon": "truck"
+        },
+        {
+          "title": "{parcelas} sem juros",
+          "subtitle": "Ou {pix} no Pix",
+          "icon": "credit-card"
+        }
+      ]
     },
     {
       "type": "c:cruzamento-filtros"
@@ -80,7 +147,7 @@
         {
           "img": "/img/uploads/banner-skincare.jpg",
           "alt": "Texturas de gel e creme em placas de vidro sobre fundo bege, entre folhas verdes",
-          "href": "/s/skincare",
+          "href": "/skincare",
           "title": "Skincare",
           "subtitle": "Limpeza, tratamento e proteção"
         },

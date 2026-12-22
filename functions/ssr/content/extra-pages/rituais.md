@@ -19,12 +19,12 @@ junto com a limpeza porque os dois são de uso diário.
 
 | Passo | Quando | Acaba em |
 |---|---|---|
-| [Limpeza](/s?q=limpeza+facial) | Manhã e noite | Semanas |
-| [Esfoliação](/s?q=esfoliante) | 2× por semana | Meses |
-| [Tratamento](/s?q=s%C3%A9rum) | Manhã ou noite | Um a dois meses |
-| [Área dos olhos](/s?q=%C3%A1rea+dos+olhos) | Noite | Meses |
-| [Hidratação](/s?q=hidratante+facial) | Manhã e noite | Um a dois meses |
-| [Proteção solar](/s?q=protetor+solar) | Manhã, todo dia | Semanas |
+| [Limpeza](/skincare?f%5Cspecifications.passo.value=limpar) | Manhã e noite | Semanas |
+| [Esfoliação](/skincare?f%5Cspecifications.tipo.value=esfoliante) | 2× por semana | Meses |
+| [Tratamento](/skincare?f%5Cspecifications.tipo.value=serum) | Manhã ou noite | Um a dois meses |
+| [Área dos olhos](/skincare?f%5Cspecifications.tipo.value=area%20dos%20olhos) | Noite | Meses |
+| [Hidratação](/skincare?f%5Cspecifications.passo.value=hidratar) | Manhã e noite | Um a dois meses |
+| [Proteção solar](/skincare?f%5Cspecifications.passo.value=proteger) | Manhã, todo dia | Semanas |
 
 A ordem importa: cada passo prepara o seguinte. Hidratante antes do sérum sela
 a pele e deixa o ativo do lado de fora.
@@ -45,10 +45,8 @@ ela muda com a estação — você troca o item ou o intervalo sem penalidade.
 
 ## Não sei por onde começar
 
-Comece pelo problema, não pelo produto. A
-[entrada por necessidade](/#ritual) da home organiza o catálogo por acne,
-mancha, olheira, linha fina, ressecamento e sensibilidade — e leva ao passo do
-ritual que responde a cada um.
+Comece pelo seu tipo de pele ou pelo ativo que você procura. A
+[home](/#ritual) tem os dois caminhos, e cada um leva à lista já filtrada.
 
 Se quiser ver o catálogo inteiro: [skincare](/skincare) e
 [maquiagem](/maquiagem).

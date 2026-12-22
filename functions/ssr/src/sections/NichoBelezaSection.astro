@@ -1,150 +1,74 @@
 ---
 /*
- * Seção de vitrine específica do nicho de beleza.
+ * Bloco de nicho — beleza.
  *
- * Portada de `www.e-com.plus/src/components/beleza/vitrine/` (SeletorDeTom,
- * Ingredientes, Kits, AntesEDepois). Lá são blocos de página de venda; aqui
- * viram a vitrine da própria loja.
+ * Dois pontos de entrada que o segmento usa e que a árvore de categorias não
+ * dá: o TOM (motivo número um de devolução em base) e o ATIVO (o que a cliente
+ * de skincare pesquisa pelo nome). Os dois filtram o catálogo de verdade, pelas
+ * especificações `tom` e `ativo`.
  *
- * A navegação por necessidade (em vez de por categoria de produto) vem da
- * referência de mercado adotada, rituaria.com.br, que organiza o catálogo por
- * benefício — "sono", "imunidade", "pele" — e não por tipo de embalagem.
- *
- * Registrada como seção customizada `c:nicho-beleza` em `_Sections.astro` — e
- * não como HTML dentro de `content/pages/home.json` — porque o UnoCSS só varre
- * `src/**`. Classe escrita em JSON de conteúdo não gera CSS.
- *
- * ATENÇÃO — o seletor de tom abaixo é maquete estática: ele NÃO está ligado ao
- * catálogo nem filtra SKU por variação. Serve para mostrar o lugar que o
- * componente ocupa na página. Ligar de verdade depende de as variações de tom
- * estarem cadastradas como especificação de produto (`colors`), e disso virar
- * um filtro de busca.
+ * Entraram só tons e ativos que têm produto cadastrado. O valor de `tom` é o
+ * hexadecimal, que também é a cor do círculo.
  */
+import { urlFiltro } from '~/lib/specs';
+
 export type Props = { cmsPreview?: Record<string, unknown> };
 
-const necessidades = [
-  { label: 'Acne e oleosidade', href: '/s/acne' },
-  { label: 'Manchas', href: '/s/manchas' },
-  { label: 'Olheiras', href: '/s/olheiras' },
-  { label: 'Linhas finas', href: '/s/anti-idade' },
-  { label: 'Ressecamento', href: '/s/hidratacao' },
-  { label: 'Sensibilidade', href: '/s/pele-sensivel' },
-];
-
-/* Amostra ilustrativa de subtons. Substituir pela régua real da marca. */
 const tons = [
   { nome: '10 Porcelana', hex: '#f3ddcb' },
-  { nome: '20 Baunilha', hex: '#e8c7ab' },
   { nome: '30 Areia', hex: '#d9ac89' },
-  { nome: '40 Mel', hex: '#c08e68' },
   { nome: '50 Canela', hex: '#a06f4c' },
-  { nome: '60 Cacau', hex: '#7c5236' },
   { nome: '70 Ébano', hex: '#553524' },
 ];
-
 const ativos = [
-  {
-    nome: 'Ácido hialurônico',
-    para: 'Ressecamento e viço',
-    texto: 'Retém água nas camadas superficiais. Aparece na embalagem e na '
-      + 'ficha do produto, com a concentração declarada.',
-  },
-  {
-    nome: 'Niacinamida',
-    para: 'Poros, oleosidade e marcas',
-    texto: 'Um dos poucos ativos que combina com quase tudo. Se o seu produto '
-      + 'tem, você vê aqui — sem precisar procurar no INCI.',
-  },
-  {
-    nome: 'Vitamina C',
-    para: 'Manchas e luminosidade',
-    texto: 'Instável por natureza: por isso a validade e a orientação de uso '
-      + 'vêm na página, não só no rótulo.',
-  },
+  { nome: 'Vitamina C', valor: 'Vitamina C 10%', texto: 'De manhã, antes do protetor' },
+  { nome: 'Ácido hialurônico', valor: 'Ácido hialurônico 2%', texto: 'Na pele ainda úmida' },
+  { nome: 'Niacinamida', valor: 'Niacinamida 4%', texto: 'Combina com quase toda rotina' },
+  { nome: 'Ácido salicílico', valor: 'Ácido salicílico 1%', texto: 'À noite, na limpeza' },
 ];
 ---
 
-<section class="ui-section">
-  <div class="mx-auto max-w-screen-xl px-4">
-
-    <div class="mb-12">
-      <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">
-        Comece pelo problema
-      </p>
-      <h2 class="text-2xl font-bold text-base-900 md:text-3xl">
-        Ninguém acorda querendo comprar um sérum
+<section class="ui-section" id="ritual">
+  <div class="grid gap-4 lg:grid-cols-2">
+    <div class="rounded-2xl bg-primary-50 p-7 md:p-10">
+      <h2 class="text-2xl leading-tight text-base-900 ui-text-brand md:text-3xl">
+        Qual é o seu tom?
       </h2>
-      <p class="mt-3 max-w-2xl text-base-700">
-        Você quer resolver a mancha, a oleosidade, a olheira. O catálogo é
-        organizado por isso — o formato do produto vem depois.
+      <p class="mt-2 text-sm text-base-700">
+        Toque no mais próximo e veja só o que existe nele.
       </p>
-      <ul class="mt-6 flex flex-wrap gap-3">
-        {necessidades.map(({ label, href }) => (
+      <ul class="mt-7 grid grid-cols-4 gap-3 text-center">
+        {tons.map(({ nome, hex }) => (
+          <li>
+            <a href={urlFiltro('/maquiagem', { tom: hex })} class="group block no-underline">
+              <span
+                class="mx-auto block size-14 rounded-full ring-2 ring-white transition
+                group-hover:ring-4 group-hover:ring-primary md:size-20"
+                style={`background-color:${hex}`}
+              ></span>
+              <span class="mt-2.5 block text-xs text-base-800">{nome}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="rounded-2xl bg-base-100 p-7 md:p-10">
+      <h2 class="text-2xl leading-tight text-base-900 ui-text-brand md:text-3xl">
+        Comece pelo ativo
+      </h2>
+      <ul class="mt-4 divide-y divide-base-200">
+        {ativos.map(({ nome, valor, texto }) => (
           <li>
             <a
-              href={href}
-              class="inline-block rounded-full border border-base-200 bg-base-50
-              px-4 py-2 text-sm font-medium text-base-800 transition
-              hover:border-primary hover:text-primary"
-            >{label}</a>
+              href={urlFiltro('/skincare', { ativo: valor })}
+              class="group flex items-baseline justify-between gap-4 py-3 no-underline"
+            >
+              <strong class="font-semibold text-base-900 group-hover:text-primary">{nome}</strong>
+              <span class="text-right text-sm text-base-600">{texto}</span>
+            </a>
           </li>
         ))}
       </ul>
     </div>
-
-    <div class="mb-12 rounded border border-base-200 bg-base-50 p-6 md:p-8">
-      <h3 class="text-xl font-bold text-base-900">Ache o seu tom antes de errar a base</h3>
-      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-base-700">
-        Sete subtons, com nome e código. Se ainda estiver na dúvida, a troca de
-        tom é gratuita na primeira compra — errar tom é o motivo número um de
-        devolução no nicho.
-      </p>
-      <ul class="mt-6 flex flex-wrap gap-4">
-        {tons.map(({ nome, hex }) => (
-          <li class="flex w-20 flex-col items-center gap-2 text-center">
-            <span
-              class="block h-14 w-14 rounded-full border border-base-300"
-              style={`background-color:${hex}`}
-              aria-hidden="true"
-            ></span>
-            <span class="text-xs leading-tight text-base-700">{nome}</span>
-          </li>
-        ))}
-      </ul>
-      <p class="mt-5 text-xs text-base-500">
-        Demonstração de vitrine: os tons acima ainda não filtram o catálogo.
-      </p>
-    </div>
-
-    <div class="grid gap-6 md:grid-cols-3">
-      {ativos.map(({ nome, para, texto }) => (
-        <div class="rounded border border-base-200 p-6">
-          <p class="text-xs font-semibold uppercase tracking-wider text-primary">{para}</p>
-          <h3 class="mt-1 font-semibold text-base-900">{nome}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-base-700">{texto}</p>
-        </div>
-      ))}
-    </div>
-
-    <div
-      class="mt-12 flex flex-col gap-6 rounded bg-primary p-8 text-white
-      md:flex-row md:items-center md:justify-between"
-    >
-      <div class="max-w-xl">
-        <h3 class="text-xl font-bold md:text-2xl">
-          Sua rotina tem cadência. Sua loja também devia ter.
-        </h3>
-        <p class="mt-2 text-white/90">
-          Monte o ritual, escolha de quantos em quantos dias chega e economize
-          na recorrência. Pausa, adia ou cancela sozinha pelo painel.
-        </p>
-      </div>
-      <a
-        href="/p/rituais"
-        class="inline-block shrink-0 rounded bg-white px-6 py-3 text-center
-        font-semibold text-primary transition hover:bg-base-100"
-      >Montar meu ritual</a>
-    </div>
-
   </div>
 </section>
