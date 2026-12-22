@@ -49,21 +49,24 @@ O catálogo é remoto: sem uma loja E-Com Plus configurada (`npm run setup`), as
 vitrines de produto vêm vazias — o hero, os banners e a seção de nicho
 renderizam normalmente.
 
+## De onde vêm os dados
+
+- **A especificação vem do cadastro.** Card, ficha do produto e filtros leem
+  `product.specifications` por `src/lib/specs.ts` (ativo, tipo de pele, passo, volume). Produto sem a chave
+  simplesmente não mostra o dado. Na demo quem preenche é
+  `demo-catalog/specs-curadas.mjs`.
+- **Busca e relacionados ficam no nicho** por `fixedParams` em
+  `content/pages/search.json`. A demo divide a loja 1011 com outros quinze
+  temas. Loja com catálogo próprio pode apagar esse campo.
+
 ## Pendências conhecidas
 
-- **O seletor de tom é maquete estática.** Não filtra o catálogo. Ligar de
-  verdade depende de as variações estarem cadastradas como especificação de
-  produto e isso virar filtro de busca. Está marcado no comentário do
-  componente.
+- O seletor de tom e o de tipo de pele são filtros reais por especificação.
 - Logo e ícone são wordmarks SVG placeholder, com o texto em `<text>`. Ao
   definir a identidade, vetorizar o texto.
-- As rotas (`/s/acne`, `/s/skincare`, `/rituais`…) só respondem depois que o
-  catálogo tiver as categorias e especificações correspondentes.
 - **Decisão de cor em aberto:** a referência de mercado opera num neutro frio,
   quase preto; aqui o neutro é quente (nude/blush), seguindo a paleta de
   `brands.ts`. Validar qual lê melhor antes de fechar a identidade.
-- Conjunto de ícones segue o padrão do starter (heroicons). Trocar exige
-  adicionar `@iconify-json/<set>` às dependências.
 
 ## Como atualizar a base da plataforma
 
